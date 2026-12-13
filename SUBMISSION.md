@@ -6,7 +6,8 @@
   visibility is enforced (Row Level Security), tradeoffs.
 - **docs/ai-workflow.md** — AI workflow note: tools used, where AI sped things up, what was
   changed/rejected, how correctness was verified.
-- **Live product URL**: `<fill in after deploying — e.g. https://ajaia-docs-editor.vercel.app>`
+- **Live product URL**: https://ajaia-docs-editor-olive.vercel.app
+- **Source repository**: https://github.com/sameernarang1234/ajaia-docs-editor
 - **Walkthrough video**: `<fill in — unlisted Loom/YouTube link, in walkthrough-video-url.txt>`
 - **Demo/test accounts**: see README's "Demo accounts" table (`alice@demo.test` /
   `bob@demo.test`, password `Password123!` for both) — these exercise the sharing flow
