@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f5fb;
+  --foreground: #211f33;
+  --accent: #6d5bd0;
+  --accent-dark: #5847b8;
+  --accent-soft: #efecfb;
+  --paper: #fffdf9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-paper: var(--paper);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+/* This UI is light-themed throughout (white cards, light borders) and isn't
+   built to adapt to dark mode — letting --foreground auto-flip to a light
+   color on a dark-mode browser left text unreadable against the still-white
+   card backgrounds (e.g. login form). Pinned to light until dark mode is
+   actually designed for. */
+
+body {
+  background:
+    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 45%),
+    radial-gradient(circle at 100% 20%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 40%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+/* Tailwind's preflight resets <button> to cursor: default (to normalize an
+   old Safari inconsistency), which reads as broken on every button in the
+   app. Restore the pointer cursor everywhere except disabled buttons, rather
+   than adding cursor-pointer one component at a time. */
+button:not(:disabled),
+[role='button']:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Shared building blocks used across auth pages, the document list, the
+   editor chrome, and the share dialog — kept here instead of repeating long
+   utility strings per component. */
+.ui-card {
+  background: var(--paper);
+  border: 1px solid rgba(33, 31, 51, 0.08);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(33, 31, 51, 0.04), 0 12px 32px -16px rgba(33, 31, 51, 0.18);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 1px 2px rgba(33, 31, 51, 0.06), 0 8px 20px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--foreground);
+  border: 1px solid rgba(33, 31, 51, 0.12);
+  border-radius: 0.65rem;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.link-accent {
+  color: var(--accent-dark);
+  font-weight: 500;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.link-accent:hover {
+  color: var(--accent);
+}
+
+/* Deliberately not using @tailwindcss/typography's `prose` classes here: its
+   default vertical rhythm (~2em between paragraphs) is tuned for rendering
+   long-form articles, not for a document editor — it made every Enter
+   press look like it inserted a blank line, and felt nothing like typing in
+   a plain word processor. These rules replace it with a tighter, editor-
+   appropriate layout. */
+.editor-content .ProseMirror {
+  min-height: 420px;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.7;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.editor-content .ProseMirror p {
+  margin: 0 0 0.6em 0;
+}
+
+.editor-content .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.editor-content .ProseMirror h1,
+.editor-content .ProseMirror h2 {
+  font-weight: 700;
+  margin: 0.6em 0 0.3em 0;
+}
+
+.editor-content .ProseMirror h1 {
+  font-size: 1.7em;
+}
+
+.editor-content .ProseMirror h2 {
+  font-size: 1.35em;
+}
+
+.editor-content .ProseMirror ul,
+.editor-content .ProseMirror ol {
+  margin: 0 0 0.6em 0;
+  padding-left: 1.5em;
+}
+
+.editor-content .ProseMirror li {
+  margin: 0.15em 0;
+}
+
+.editor-content .ProseMirror li p {
+  margin: 0;
+}
+
+.editor-content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: rgba(33, 31, 51, 0.35);
+  pointer-events: none;
+}
