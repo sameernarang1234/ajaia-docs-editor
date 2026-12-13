@@ -12,7 +12,8 @@
 - **Demo/test accounts**: see README's "Demo accounts" table (`alice@demo.test` /
   `bob@demo.test`, password `Password123!` for both) — these exercise the sharing flow
   directly; a reviewer can also sign up their own account via `/signup`.
-- **Screenshots/demo GIF**: `<add if the live deployment needs any extra reviewer steps>`
+- **Screenshots**: `screenshots/` in the submission folder — login, documents list, editor,
+  and the share dialog, taken on the live production deployment.
 
 ## What's working
 
