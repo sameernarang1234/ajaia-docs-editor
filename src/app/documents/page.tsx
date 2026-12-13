@@ -50,10 +50,17 @@ export default async function DocumentsPage() {
     .eq('owner_id', user!.id)
     .order('updated_at', { ascending: false });
 
-  const { data: sharedRows } = await supabase
+  // documents has two distinct paths to profiles here — the owner (via
+  // owner_id) and each editor (via document_editors.user_id) — so the owner
+  // embed needs an explicit FK hint or PostgREST can't tell which "profiles"
+  // join is meant and rejects the whole query (PGRST201).
+  const { data: sharedRows, error: sharedError } = await supabase
     .from('document_shares')
-    .select('can_edit, documents(*, profiles(display_name, email), document_editors(user_id, last_edited_at, profiles(display_name, email)))')
+    .select(
+      'can_edit, documents(*, profiles!documents_owner_id_fkey(display_name, email), document_editors(user_id, last_edited_at, profiles(display_name, email)))',
+    )
     .eq('shared_with_id', user!.id);
+  if (sharedError) console.error('Failed to load shared documents:', sharedError.message);
 
   const shared = (sharedRows ?? [])
     .map((r) => r.documents)
